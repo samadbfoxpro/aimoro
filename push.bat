@@ -1,35 +1,53 @@
 @echo off
-title Push to GitHub - aimoro
+title Sync moror to aimoror & Push to GitHub
 color 0A
 
-cd /d "%~dp0"
+:: تنظیم مسیرها بر اساس پوشه فعلی (aimoror)
+set "DEST_DIR=%~dp0"
+if "%DEST_DIR:~-1%"=="\" set "DEST_DIR=%DEST_DIR:~0,-1%"
 
-echo ==========================================
-echo   Connecting to GitHub Repository...
-echo ==========================================
+for %%I in ("%DEST_DIR%\..") do set "PARENT_DIR=%%~fI"
+set "SRC_DIR=%PARENT_DIR%\moror"
 
-if not exist ".git" (
-    git init
-    git branch -M main
-    git remote add origin https://github.com/samadbfoxpro/aimoro.git
-) else (
-    git remote set-url origin https://github.com/samadbfoxpro/aimoro.git 2>nul || git remote add origin https://github.com/samadbfoxpro/aimoro.git
+echo ==================================================
+echo   Source : %SRC_DIR%
+echo   Target : %DEST_DIR%
+echo ==================================================
+
+if not exist "%SRC_DIR%" (
+    echo [ERROR] Folder "moror" not found next to "aimoror"!
+    pause
+    exit /b
 )
 
 echo.
-echo [1/3] Adding all new and modified files...
+echo [1/4] Syncing updated files from moror to aimoror...
+:: کپی فایل‌های تغییر یافته و حذف فایل‌های پاک شده، با نادیده گرفتن فایل‌های سیستمی و گیت
+robocopy "%SRC_DIR%" "%DEST_DIR%" /MIR /FFT /Z /W:2 /R:2 /XD ".git" ".gradle" ".idea" ".kotlin" "backup" "scratch" "build" /XF "local.properties" "push.bat" "*.bat"
+
+:: بررسی کد خروجی robocopy (کدهای زیر 8 به معنی موفقیت است)
+if %errorlevel% geq 8 (
+    echo.
+    echo [ERROR] File sync failed!
+    pause
+    exit /b
+)
+
+echo.
+echo [2/4] Staging changes in Git...
+cd /d "%DEST_DIR%"
 git add .
 
 echo.
 set /p commit_msg="Enter commit message (or press Enter for default): "
-if "%commit_msg%"=="" set commit_msg=Update project files
+if "%commit_msg%"=="" set commit_msg=Sync updates from moror
 
 echo.
-echo [2/3] Committing changes...
+echo [3/4] Committing changes...
 git commit -m "%commit_msg%"
 
 echo.
-echo [3/3] Pushing to GitHub...
+echo [4/4] Pushing to GitHub (samadbfoxpro/aimoro)...
 git branch -M main
 git push -u origin main
 
@@ -41,7 +59,7 @@ if %errorlevel% neq 0 (
 )
 
 echo.
-echo ==========================================
-echo   Process Finished! Press any key to exit.
-echo ==========================================
+echo ==================================================
+echo   All Done! Synced and Pushed Successfully.
+echo ==================================================
 pause

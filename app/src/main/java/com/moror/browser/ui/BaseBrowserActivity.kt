@@ -108,7 +108,24 @@ open class BaseBrowserActivity : AppCompatActivity() {
     private var miniClipAdapter: MiniClipImageAdapter? = null
     private var isNegativeLocked = false
     private var lastHandledClipboardText: String = ""
+    private var isInternalClipboardUpdate: Boolean = false
     private var clipboardListener: ClipboardManager.OnPrimaryClipChangedListener? = null
+
+    fun resetClipboardState() {
+        lastHandledClipboardText = ""
+        MiniClipPreferences.setLastHandledClipboard(this, activeSlotIndex, "")
+        try {
+            isInternalClipboardUpdate = true
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                clipboard?.clearPrimaryClip()
+            } else {
+                clipboard?.setPrimaryClip(ClipData.newPlainText("", ""))
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -245,8 +262,10 @@ open class BaseBrowserActivity : AppCompatActivity() {
         val saveDir = MiniClipPreferences.getSaveDirectory(this)
         binding.includedSidePanel.tvSidePanelSavePath.text = "مسیر ذخیره: ${saveDir.name}/[Title].webp + .txt"
 
-        // Auto-check latest clipboard if manual mode is disabled (always overwrite with freshest copied text)
-        if (!MiniClipPreferences.isManualClipboardOnly(this)) {
+        // Auto-check latest clipboard if auto-mix is ON, mixer configured, or manual mode is disabled
+        val mixerInjected = MiniClipPreferences.getMixerInjectedText(this)
+        val isAutoMixActive = MiniClipPreferences.isAutoMixClipboardEnabled(this) || mixerInjected.isNotBlank()
+        if (isAutoMixActive || !MiniClipPreferences.isManualClipboardOnly(this)) {
             checkAndReplaceClipboardIfNew()
         }
 
@@ -713,10 +732,8 @@ open class BaseBrowserActivity : AppCompatActivity() {
             val etNeg = binding.includedSidePanel.etSidePanelNegativePrompt
             val etTitle = binding.includedSidePanel.etSidePanelTitle
 
-            val currentPos = etPos.text?.toString()?.trim() ?: ""
-            if (currentPos.isNotEmpty()) {
-                lastHandledClipboardText = currentPos
-            }
+            // پاکسازی کامل کلیپ‌بورد سیستم و صفر کردن متغیر حافظه آخرین متن
+            resetClipboardState()
 
             miniClipDraft.images.clear()
             miniClipAdapter?.notifyDataSetChanged()
@@ -1386,10 +1403,7 @@ open class BaseBrowserActivity : AppCompatActivity() {
         }
 
         btnClearPos.setOnClickListener {
-            val currentPos = etPos.text?.toString()?.trim() ?: ""
-            if (currentPos.isNotEmpty()) {
-                lastHandledClipboardText = currentPos
-            }
+            resetClipboardState()
             etPos.setText("")
             miniClipDraft.positivePrompt = ""
             miniClipDraft.isPromptMixed = false
@@ -1566,8 +1580,10 @@ open class BaseBrowserActivity : AppCompatActivity() {
         }
         updateSaveButtonState()
 
-        // Auto-check latest clipboard if auto-mix is ON or manual clipboard mode is OFF
-        if (MiniClipPreferences.isAutoMixClipboardEnabled(this) || !MiniClipPreferences.isManualClipboardOnly(this)) {
+        // Auto-check latest clipboard if auto-mix is ON or mixer template configured or manual clipboard mode is OFF
+        val mixerInjected = MiniClipPreferences.getMixerInjectedText(this)
+        val isAutoMixActive = MiniClipPreferences.isAutoMixClipboardEnabled(this) || mixerInjected.isNotBlank()
+        if (isAutoMixActive || !MiniClipPreferences.isManualClipboardOnly(this)) {
             checkAndReplaceClipboardIfNew()
         }
 
@@ -1684,14 +1700,19 @@ open class BaseBrowserActivity : AppCompatActivity() {
 
     private fun copyMixedPromptToClipboardSafely(mixedText: String) {
         if (mixedText.isBlank()) return
-        // ۱. ابتدا متن میکس شده را به عنوان آخرین کلیپ‌بورد پردازش‌شده ثبت کن تا لیسنر دوباره آن را میکس نکند
+        // ۱. ثبت فلگ به‌روزرسانی داخلی و ذخیره در متغیر ردیابی تا از حلقه خودتکرار جلوگیری شود
+        isInternalClipboardUpdate = true
         lastHandledClipboardText = mixedText
         MiniClipPreferences.setLastHandledClipboard(this, activeSlotIndex, mixedText)
 
         // ۲. قرار دادن متن جدید در کلیپ‌بورد سیستم برای Paste سریع توسط کاربر
-        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = ClipData.newPlainText("Mixed Prompt", mixedText)
-        clipboard.setPrimaryClip(clip)
+        try {
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val clip = ClipData.newPlainText("Mixed Prompt", mixedText)
+            clipboard.setPrimaryClip(clip)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     private fun extractFullPromptFromClipboard(clipData: ClipData?): String {
@@ -1717,8 +1738,9 @@ open class BaseBrowserActivity : AppCompatActivity() {
         try {
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
             clipboardListener = ClipboardManager.OnPrimaryClipChangedListener {
-                if (MiniClipPreferences.isAutoMixClipboardEnabled(this@BaseBrowserActivity) ||
-                    !MiniClipPreferences.isManualClipboardOnly(this@BaseBrowserActivity)) {
+                val injected = MiniClipPreferences.getMixerInjectedText(this@BaseBrowserActivity)
+                val isAutoMix = MiniClipPreferences.isAutoMixClipboardEnabled(this@BaseBrowserActivity) || injected.isNotBlank()
+                if (isAutoMix || !MiniClipPreferences.isManualClipboardOnly(this@BaseBrowserActivity)) {
                     checkAndReplaceClipboardIfNew(isRealtimeListener = true)
                 }
             }
@@ -1730,15 +1752,27 @@ open class BaseBrowserActivity : AppCompatActivity() {
 
     private fun checkAndReplaceClipboardIfNew(isRealtimeListener: Boolean = false) {
         try {
+            if (isInternalClipboardUpdate) {
+                isInternalClipboardUpdate = false
+                return
+            }
+
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
             val clipData = clipboard.primaryClip
             val rawText = extractFullPromptFromClipboard(clipData)
-            if (rawText.isNotEmpty() && rawText != lastHandledClipboardText) {
-                lastHandledClipboardText = rawText
+            if (rawText.isBlank()) return
 
-                val isAutoMix = MiniClipPreferences.isAutoMixClipboardEnabled(this)
-                if (isAutoMix) {
-                    val injected = MiniClipPreferences.getMixerInjectedText(this)
+            val currentBoxText = binding.includedSidePanel.etSidePanelPositivePrompt.text?.toString()?.trim() ?: ""
+            val isBoxEmpty = currentBoxText.isEmpty()
+
+            // اگر متن نسبت به آخرین متن ثبت‌شده تغییر کرده باشد، یا اگر کادر مینی‌کلیپ در حال حاضر خالی باشد (مثلاً بعد از زدن ریست)
+            if (rawText != lastHandledClipboardText || isBoxEmpty) {
+                lastHandledClipboardText = rawText
+                MiniClipPreferences.setLastHandledClipboard(this, activeSlotIndex, rawText)
+
+                val injected = MiniClipPreferences.getMixerInjectedText(this)
+                val isAutoMix = MiniClipPreferences.isAutoMixClipboardEnabled(this) || injected.isNotBlank()
+                if (isAutoMix && injected.isNotBlank()) {
                     val modeStr = MiniClipPreferences.getMixerPositionMode(this)
                     val mode = PromptMixerDialog.parseMode(modeStr)
                     val commaIdx = MiniClipPreferences.getMixerCommaIndex(this)
@@ -1771,6 +1805,7 @@ open class BaseBrowserActivity : AppCompatActivity() {
                     miniClipDraft.isPromptMixed = false
                     binding.includedSidePanel.tvSidePanelMixedBadge.visibility = View.GONE
                     persistCurrentDraft()
+                    updateSaveButtonState()
                     showTopPillNotification("متن جدید کلیپ‌بورد جایگزین شد")
                 }
             }
@@ -1785,9 +1820,12 @@ open class BaseBrowserActivity : AppCompatActivity() {
             val clipData = clipboard.primaryClip
             val rawText = extractFullPromptFromClipboard(clipData)
             if (rawText.isNotEmpty()) {
-                val isAutoMix = MiniClipPreferences.isAutoMixClipboardEnabled(this)
-                if (isAutoMix) {
-                    val injected = MiniClipPreferences.getMixerInjectedText(this)
+                lastHandledClipboardText = rawText
+                MiniClipPreferences.setLastHandledClipboard(this, activeSlotIndex, rawText)
+
+                val injected = MiniClipPreferences.getMixerInjectedText(this)
+                val isAutoMix = MiniClipPreferences.isAutoMixClipboardEnabled(this) || injected.isNotBlank()
+                if (isAutoMix && injected.isNotBlank()) {
                     val modeStr = MiniClipPreferences.getMixerPositionMode(this)
                     val mode = PromptMixerDialog.parseMode(modeStr)
                     val commaIdx = MiniClipPreferences.getMixerCommaIndex(this)
@@ -1817,10 +1855,10 @@ open class BaseBrowserActivity : AppCompatActivity() {
                 } else {
                     binding.includedSidePanel.etSidePanelPositivePrompt.setText(rawText)
                     miniClipDraft.positivePrompt = rawText
-                    lastHandledClipboardText = rawText
                     miniClipDraft.isPromptMixed = false
                     binding.includedSidePanel.tvSidePanelMixedBadge.visibility = View.GONE
                     persistCurrentDraft()
+                    updateSaveButtonState()
                     showTopPillNotification("پرامپت از کلیپ‌بورد درج شد")
                 }
             } else {

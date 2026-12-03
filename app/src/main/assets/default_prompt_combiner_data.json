@@ -1,0 +1,514 @@
+﻿{
+  "IsEnabled": false,
+  "IsStandaloneGlobalEnabled": true,
+  "AutoCaptureBasePrompt": false,
+  "ActiveFolderId": "3d7c6f3f-98c1-47ec-a85e-d2a9518965a2",
+  "ActiveItemIds": [
+    "item_1790978761340"
+  ],
+  "PlacementMode": 3,
+  "CommaIndex": 7,
+  "Separator": ", ",
+  "Folders": [
+    {
+      "Id": "folder_5",
+      "Name": "\u067E\u0633\u062A\u0627\u0646 \u0647\u0627",
+      "Order": 0,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 0,
+      "CommaIndex": 4
+    },
+    {
+      "Id": "folder_1790585275285",
+      "Name": "\u0628\u0631\u0647\u0646\u0647",
+      "Order": 1,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": false,
+      "PlacementMode": 0,
+      "CommaIndex": 6
+    },
+    {
+      "Id": "folder_1788082386923",
+      "Name": "\u067E\u0648\u0634\u0634",
+      "Order": 2,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": false,
+      "PlacementMode": 0,
+      "CommaIndex": 3
+    },
+    {
+      "Id": "folder_1787843336287",
+      "Name": "\u067E\u0627\u06CC\u06CC\u0646 \u062A\u0646\u0647",
+      "Order": 3,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": false,
+      "PlacementMode": 0,
+      "CommaIndex": 6
+    },
+    {
+      "Id": "folder_7",
+      "Name": "\u0633\u06A9\u0633",
+      "Order": 4,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 2,
+      "CommaIndex": 6
+    },
+    {
+      "Id": "folder_1",
+      "Name": "\u0633\u0648\u0698\u0647 \u0648 \u06A9\u0627\u0631\u0627\u06A9\u062A\u0631",
+      "Order": 5,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 1,
+      "CommaIndex": 3
+    },
+    {
+      "Id": "folder_2",
+      "Name": "\u06A9\u06CC\u0641\u06CC\u062A \u0648 \u0631\u0646\u062F\u0631",
+      "Order": 6,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 2,
+      "CommaIndex": 10
+    },
+    {
+      "Id": "folder_3",
+      "Name": "\u0686\u0647\u0631\u0647",
+      "Order": 7,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 0,
+      "CommaIndex": 3
+    },
+    {
+      "Id": "folder_4",
+      "Name": "\u062D\u0627\u0644\u062A \u0686\u0647\u0631\u0647",
+      "Order": 8,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 0,
+      "CommaIndex": 3
+    },
+    {
+      "Id": "folder_6",
+      "Name": "\u067E\u0627\u0631\u062A\u0646\u0631",
+      "Order": 9,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 2,
+      "CommaIndex": 5
+    },
+    {
+      "Id": "folder_8",
+      "Name": "\u0633\u06A9\u0633 \u062D\u06CC\u0648\u0627\u0646\u06CC",
+      "Order": 10,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 2,
+      "CommaIndex": 6
+    },
+    {
+      "Id": "folder_9",
+      "Name": "\u062F\u0648 \u062C\u0646\u0633\u0647",
+      "Order": 11,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 2,
+      "CommaIndex": 5
+    },
+    {
+      "Id": "folder_10",
+      "Name": "\u0639\u0645\u0648\u0645\u06CC",
+      "Order": 12,
+      "IsCustomInput": false,
+      "CustomInputText": "",
+      "CustomTitle": "",
+      "IsCustomInputActive": true,
+      "PlacementMode": 2,
+      "CommaIndex": 1
+    },
+    {
+      "Id": "3d7c6f3f-98c1-47ec-a85e-d2a9518965a2",
+      "Name": "\u270D\uFE0F Custom Text",
+      "Order": 13,
+      "IsCustomInput": true,
+      "CustomInputText": "front view close-up, (large breasts, black tank top with one strap slipping off shoulder, loosely hanging revealing subtle glimpse of gray bra underneath), voluptuous figure, extreme close-up view from chest upward, beads of sweat on glistening skin, flawless creamy skin texture, body posture naturally emphasized, dramatic low-light emphasizing curves, deep shadows enhancing natural curves, macro lens detail on skin texture and moisture, professional boudoir-style lighting, shallow depth of field focusing on face and upper body",
+      "CustomTitle": "\u0633\u0648\u062A\u06CC\u0646",
+      "IsCustomInputActive": true,
+      "PlacementMode": 0,
+      "CommaIndex": 4
+    }
+  ],
+  "Items": [
+    {
+      "Id": "fav_1784888155_855",
+      "FolderId": "folder_1",
+      "Title": "\u0645\u062F\u0644 \u0645\u0648 \u06AF\u0648\u062C\u0647 \u0627\u06CC \u0628\u0627 \u06A9\u0634",
+      "Text": "hair bun, high bun, neat bun, tied-up hair",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "fav_1784892623_715",
+      "FolderId": "folder_1",
+      "Title": "\u062F\u0645 \u0627\u0633\u0628\u06CC",
+      "Text": "high ponytail hairstyle, long flowing ponytail, neatly tied hair with a hair band, smooth brushed hair, soft face-framing strands, voluminous ponytail, silky hair texture, slightly wavy ponytail ends",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "fav_1784898868_213",
+      "FolderId": "folder_1",
+      "Title": "\u0627\u0631\u0627\u06CC\u0634",
+      "Text": "girl with makeup, beautifully applied makeup, defined eyelashes, subtle eyeshadow, soft blush, glossy lips, polished feminine appearance",
+      "IsEnabled": false,
+      "Order": 2
+    },
+    {
+      "Id": "fav_1784888195_192",
+      "FolderId": "folder_2",
+      "Title": "\u06AF\u0631\u0627\u0641\u06CC\u06A9 \u0627\u0646\u06CC\u0645\u0647 \u0627\u06CC",
+      "Text": "Unique graphic anime style with great details, fine and high-quality lines and special and eye-catching coloring.",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "fav_1784889988_720",
+      "FolderId": "folder_2",
+      "Title": "\u0686\u0645\u0646 \u0648 \u06AF\u0631\u0627\u0641\u06CC \u0622\u0647\u0631\u06CC",
+      "Text": "On the lush green grass, black background, dramatic tilted background, vibrant neon accents casting colored light, dim overall lighting, strong rim-light tracing her form, sensual shadows, medium shot, intricate details, anatomical accuracy, high resolution",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "fav_1784913379_249",
+      "FolderId": "folder_3",
+      "Title": "\u0632\u0628\u0627\u0646 \u062E\u06CC\u0633",
+      "Text": "Tongue out of mouth, saliva dripping from tongue, saliva flowing from tongue onto breasts",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "fav_1784913636_407",
+      "FolderId": "folder_4",
+      "Title": "\u062E\u0648\u0634\u062D\u0627\u0644 \u0686\u0634\u0645 \u0628\u0633\u062A\u0647",
+      "Text": "happy expression, smiling face, closed eyes, gentle smile, relaxed face",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "fav_1784913647_394",
+      "FolderId": "folder_4",
+      "Title": "\u0646\u0627\u0631\u0627\u062D\u062A",
+      "Text": "sad expression, downturned lips, narrowed eyes, sorrowful gaze, emotional face",
+      "IsEnabled": false,
+      "Order": 2
+    },
+    {
+      "Id": "fav_1784913655_207",
+      "FolderId": "folder_4",
+      "Title": "\u0686\u0634\u0645\u06A9",
+      "Text": "happy expression, winking, playful smile, bright eyes, cheerful mood",
+      "IsEnabled": false,
+      "Order": 3
+    },
+    {
+      "Id": "fav_1784913665_234",
+      "FolderId": "folder_4",
+      "Title": "\u0639\u0635\u0628\u0627\u0646\u06CC",
+      "Text": "angry expression, narrowed eyes, intense gaze, serious face, frown",
+      "IsEnabled": false,
+      "Order": 4
+    },
+    {
+      "Id": "fav_1784913674_446",
+      "FolderId": "folder_4",
+      "Title": "\u062E\u0634\u0646",
+      "Text": "angry expression, flushed face, red cheeks, intense anger, glaring eyes, heated expression",
+      "IsEnabled": false,
+      "Order": 5
+    },
+    {
+      "Id": "fav_1784913684_881",
+      "FolderId": "folder_4",
+      "Title": "\u062A\u0639\u062C\u0628",
+      "Text": "surprised expression, wide eyes, open mouth, shocked face, raised eyebrows",
+      "IsEnabled": false,
+      "Order": 6
+    },
+    {
+      "Id": "fav_1784913694_465",
+      "FolderId": "folder_4",
+      "Title": "\u062E\u0648\u0627\u0628\u0627\u0644\u0648",
+      "Text": "sleepy expression, half-closed eyes, tired face, relaxed mouth, drowsy look",
+      "IsEnabled": false,
+      "Order": 7
+    },
+    {
+      "Id": "fav_1784913414_338",
+      "FolderId": "folder_6",
+      "Title": "\u06A9\u06CC\u0631 \u06CC\u06A9 \u0645\u0631\u062F",
+      "Text": "Naked body, immature breasts, a man\u0027s cock near her, sex with a man, cheating relationship, smiling face and touched man\u0027s testicles, explicit sexual touch, drunken half-open eyes, oral sex",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "fav_1784913430_166",
+      "FolderId": "folder_6",
+      "Title": "\u06A9\u06CC\u0631 \u0686\u0646\u062F \u0645\u0631\u062F",
+      "Text": "Naked body, immature breasts, multiple men\u0027s cocks near her, sex with multiple men, cheating relationship, smiling face and men\u0027s testicles touched, explicit sexual touching, drunken half-open eyes, oral sex",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "fav_1784913461_718",
+      "FolderId": "folder_7",
+      "Title": "\u067E\u0648\u0632 \u06A9\u0627\u0628\u0648\u06CC",
+      "Text": "Explicit sex, intercourse, cowgirl position, straddling partner, rhythmic movement, deep penetration, hands grasping partner\u0027s chest, ecstasy expression, heavy breathing, glistening skin, sweat, blush, uncensored, highly provocative, raw physical connection.",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "fav_1784913475_831",
+      "FolderId": "folder_7",
+      "Title": "\u0641\u06CC\u0633 \u062A\u0648 \u0641\u06CC\u0633",
+      "Text": "Explicit sex, intercourse, missionary position, legs raised on partner\u0027s shoulders, deep penetration, face-to-face intimacy, intense eye contact, ecstasy expression, heavy breathing, glistening skin, sweat, blush, uncensored, highly provocative, raw physical connection.",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "fav_1784913485_141",
+      "FolderId": "folder_7",
+      "Title": "\u062F\u0627\u06AF\u06CC",
+      "Text": "Explicit sex, intercourse, doggy style position, rear-entry penetration, arched back, hands pressing against surface, intense intimacy, ecstasy expression, heavy breathing, glistening skin, sweat, blush, uncensored, highly provocative, raw physical connection.",
+      "IsEnabled": false,
+      "Order": 2
+    },
+    {
+      "Id": "fav_1784913520_724",
+      "FolderId": "folder_8",
+      "Title": "\u0633\u06AF \u0634\u067E\u0631\u062F",
+      "Text": "fantasy breeding scene, doggy style mating pose, natural human proportions, Dominant German Shepherd, explicit coupling moment, passionate prehistoric encounter, massive scaled physique, strong primal grip, intense mating peak, climactic expression, sweat-covered coupling, pleasure-filled faces, primal fantasy breeding, glistening wet skin, passionate panting, breeding climax, detailed physiology, erotic ambiance, peak pleasure scene",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "fav_1784913540_642",
+      "FolderId": "folder_8",
+      "Title": "\u06AF\u0627\u0628\u0644\u06CC\u0646",
+      "Text": "a buxom human woman with large, jiggling breasts and a curvaceous figure, in a doggy style position, her bare buttocks elevated. A muscular, green-skinned goblin, with sharp fangs and a lustful expression, is positioned behind her, deeply thrusting his thick, engorged penis into her slick, tight vagina from behind. Her head is turned slightly, a blush on her face, eyes half-closed in pleasure, a gasp escaping her lips. Her hips are thrusting back against him, emphasizing the deep penetration. The goblin\u0027s hands are gripping her hips firmly.",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "fav_1784913585_625",
+      "FolderId": "folder_9",
+      "Title": "\u06A9\u06CC\u0631 \u0628\u06CC\u0646 \u067E\u0627",
+      "Text": "full nude,  large full breasts,  soft round curves,  deep pink nipples,  smooth flawless skin with high detail,  anatomical feminine body with a visible small penis and testicles between legs,futanari",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "fav_1784913498_370",
+      "FolderId": "folder_10",
+      "Title": "\u062E\u0648\u0627\u0628\u06CC\u062F\u0647 \u0631\u0648 \u0632\u0645\u06CC\u0646",
+      "Text": "Explicit sex, intercourse, side-lying position, facing each other, intertwined limbs, deep penetration, close physical intimacy, soft moans, ecstasy expression, heavy breathing, glistening skin, sweat, blush, uncensored, highly provocative, raw physical connection.",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "8f3e7ecd-9b95-4684-a7b3-149dcaf9f6ae",
+      "FolderId": "folder_4",
+      "Title": "\u0644\u0628\u062E\u0646\u062F",
+      "Text": "soft genuine smile, slightly upturned lips, sparkling eyes, warm joyful expression, relaxed facial muscles, friendly gaze",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "b526e6a8-46bf-4f54-9bb2-134a6d24fe4a",
+      "FolderId": "folder_7",
+      "Title": "\u0631\u0648 \u06A9\u06CC\u0631 \u0646\u0634\u0633\u062A\u0647",
+      "Text": "intimate couple during explicit sexual intercourse, woman straddling on top of man, clear view of the erect penis penetrating the open vagina, close-up anatomical union of male penis and female vagina, passionate embrace, direct pelvic contact, intense intimate connection",
+      "IsEnabled": false,
+      "Order": 3
+    },
+    {
+      "Id": "a123f202-d5d0-44fa-9d98-b6b2299586da",
+      "FolderId": "folder_7",
+      "Title": "\u0631\u0648 \u06A9\u06CC\u0631 \u0645\u062E\u0641\u06CC \u0646\u0634\u0633\u062A\u0647",
+      "Text": "a woman with long wavy dark hair and a deeply arched spine straddling a man\u0027s lower torso in a cowgirl pose, featuring her narrow waist and rounded hip curves resting precisely over his sculpted lower abs and V-line contours with intertwined thighs in a seated figurative pose",
+      "IsEnabled": false,
+      "Order": 4
+    },
+    {
+      "Id": "item_1787843349359",
+      "FolderId": "folder_1787843336287",
+      "Title": "\u0628\u062F\u0648\u0646 \u0634\u0644\u0648\u0627\u0631 \u0648 \u0634\u0648\u0631\u062A",
+      "Text": "(( bottomless, no pants,  bare legs:1.3))",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "item_1788082397458",
+      "FolderId": "folder_1788082386923",
+      "Title": "\u0628\u06CC\u06A9\u06CC\u0646\u06CC \u06AF\u0644 \u06AF\u0644\u06CC",
+      "Text": "Form-fitting bikini top and matching bikini bottoms made of soft matte fabric, non-glossy woven cloth texture, clean white color adorned with a delicate pink floral print featuring small pink flower patterns",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "item_1788088868912",
+      "FolderId": "folder_1788082386923",
+      "Title": "\u067E\u06CC\u0698\u0627\u0645\u0647",
+      "Text": "Loose-fitting oversized button-down pajama shirt, soft breathable cotton fabric, relaxed sleepwear silhouette, top buttons left unbuttoned revealing a deep open notched collar, loose casual sleeves, subtle cloth folds and natural drape",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "item_1788128444052",
+      "FolderId": "folder_1787843336287",
+      "Title": "\u06A9\u0635 \u0632\u0646",
+      "Text": "detailed lower torso and inner thighs, anatomically accurate female pelvic region, closed labia pressed together, natural skin texture, subtle highlight and shadow, soft cinematic lighting, hyper-realistic anatomical detail",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "item_1790355424764",
+      "FolderId": "folder_1787843336287",
+      "Title": "\u062F\u06CC\u0644\u062F\u0648 \u062F\u0631 \u06A9\u0635",
+      "Text": "Female hand with manicured nails gently guiding a soft, translucent blush-pink silicone dildo featuring delicate ribbed textures and realistic subtle veins, glistening wet with clear lubrication, slow insertion into a moist, flush vaginal opening, intense expression of sensual pleasure, delicate skin flush, liquid highlights, intimate anatomical detail",
+      "IsEnabled": false,
+      "Order": 2
+    },
+    {
+      "Id": "item_1790355437564",
+      "FolderId": "folder_1787843336287",
+      "Title": "\u062F\u06CC\u0644\u062F\u0648 \u062F\u0631 \u06A9\u0648\u0646",
+      "Text": "Female hand with manicured nails gently guiding a soft, translucent blush-pink silicone dildo featuring delicate ribbed textures and realistic subtle veins, glistening wet with clear lubrication, slow insertion into a moist, flush anal opening nestled between smooth rounded buttocks, intense expression of sensual pleasure, delicate skin flush, liquid highlights, intimate anatomical detail",
+      "IsEnabled": false,
+      "Order": 3
+    },
+    {
+      "Id": "item_1790358355834",
+      "FolderId": "folder_5",
+      "Title": "\u0645\u0645\u0647 \u067E\u0648\u0641\u06CC",
+      "Text": "open leather, loosely draped off her shoulders, revealing, her, bare, chest, massive large breasts pushed together closely, large puffy nipples):1.5",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "fav_1784898949_124",
+      "FolderId": "folder_5",
+      "Title": "\u06CC\u06A9 \u0645\u0645\u0647",
+      "Text": "She exposes her breast fully, holding one with fingers pressed on the nipple,((Only one breast)),pulled clothes exposed one breast",
+      "IsEnabled": false,
+      "Order": 1
+    },
+    {
+      "Id": "fav_1784898986_716",
+      "FolderId": "folder_5",
+      "Title": "\u062F\u0648 \u0645\u0645\u0647",
+      "Text": "She exposes her breasts fully, holding both with fingers pressed on the nipples,((full exposed breasts)), pulled clothes exposed one breasts, clearly visibility both breasts,",
+      "IsEnabled": false,
+      "Order": 2
+    },
+    {
+      "Id": "fav_1784899045_731",
+      "FolderId": "folder_5",
+      "Title": "\u0641\u0634\u0631\u062F\u0646 \u067E\u0633\u062A\u0627\u0646",
+      "Text": "holding one boobs, Pressing one\u0027s own breast,",
+      "IsEnabled": false,
+      "Order": 3
+    },
+    {
+      "Id": "fav_1784909633_865",
+      "FolderId": "folder_5",
+      "Title": "\u0645\u0645\u0647 \u0628\u0632\u0631\u06AF",
+      "Text": "large breasts,  perfect breasts,  exposed breasts,  nipples prominently visible,",
+      "IsEnabled": false,
+      "Order": 4
+    },
+    {
+      "Id": "99a4edce-230a-4df5-b49e-0a52387f2292",
+      "FolderId": "folder_5",
+      "Title": "\u067E\u0633\u062A\u0627\u0646 \u0628\u0632\u0631\u06AF 2",
+      "Text": "Extremely large breasts, very full bust, large round breasts, prominent cleavage",
+      "IsEnabled": false,
+      "Order": 5
+    },
+    {
+      "Id": "3791af41-f218-42bd-a933-777ba498613b",
+      "FolderId": "folder_5",
+      "Title": "\u0646\u0648\u06A9 \u0645\u0645\u0647",
+      "Text": "subtle nipple outlines",
+      "IsEnabled": false,
+      "Order": 6
+    },
+    {
+      "Id": "d88a2dbf-bafa-431c-a254-f1bcf774d945",
+      "FolderId": "folder_5",
+      "Title": "\u0645\u0645\u0647 2",
+      "Text": "bare exposed breasts, perfectly round and perky shape, detailed dark circular areolas, soft puffy nipples, natural feminine chest anatomy, smooth soft skin texture, highly detailed female bust, artistic nude, subtle skin details",
+      "IsEnabled": false,
+      "Order": 7
+    },
+    {
+      "Id": "item_1787350966304",
+      "FolderId": "folder_5",
+      "Title": "\u062F\u0648 \u0645\u0645\u0647 \u0644\u062E\u062A",
+      "Text": "woman pulling down her top with both hands, exposing her large round bare breasts, clothing pulled down below her chest, fully exposed breasts, hands holding top low, detailed anatomy, soft lighting, detailed skin texture",
+      "IsEnabled": false,
+      "Order": 8
+    },
+    {
+      "Id": "item_1790585298237",
+      "FolderId": "folder_1790585275285",
+      "Title": "\u0644\u062E\u062A \u0645\u0645\u0647 \u0648 \u06A9\u0635",
+      "Text": "large breasts, deep cleavage, completely naked, no clothing, unclothed body, fully exposed bare nipples, fully exposed bare genitals",
+      "IsEnabled": false,
+      "Order": 0
+    },
+    {
+      "Id": "item_1790978579436",
+      "FolderId": "folder_1787843336287",
+      "Title": "\u062F\u06CC\u0644\u062F\u0648 \u062A\u0648 \u06A9\u0635 2",
+      "Text": "Female hand with manicured nails gently guiding a dildo featuring delicate ribbed textures and realistic subtle veins, glistening wet with clear lubrication, slow insertion into a moist, flush vaginal opening, intense expression of sensual pleasure, delicate skin flush, liquid highlights, intimate anatomical detail",
+      "IsEnabled": false,
+      "Order": 4
+    },
+    {
+      "Id": "item_1790978761340",
+      "FolderId": "folder_5",
+      "Title": "\u0645\u0645\u0647 \u0628\u0631\u0647\u0646\u0647",
+      "Text": "((exposed breasts)), ((both bare breasts)), nipple detail, (medium-large breasts), erect nipples, soft pink areolas",
+      "IsEnabled": false,
+      "Order": 9
+    }
+  ]
+}

@@ -15,6 +15,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
+        val ivSplash = findViewById<android.widget.ImageView>(R.id.ivSplashImage)
+        ivSplash?.setImageDrawable(com.moror.browser.data.SplashManager.loadSplashDrawable(this))
+
         val targetIntent = Intent(this, BaseBrowserActivity::class.java).apply {
             data = intent?.data
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

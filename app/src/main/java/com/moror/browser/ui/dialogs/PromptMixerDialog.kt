@@ -347,6 +347,16 @@ class PromptMixerDialog(
             MiniClipPreferences.setMixerPositionMode(context, currentMode.name)
             MiniClipPreferences.setMixerCommaIndex(context, currentCommaIndex)
 
+            // اگر متن الحاقی معتبر تنظیم شده، ادغام خودکار پرامپت کلیپ‌بورد را هم فعال کن
+            if (injectedText.isNotBlank()) {
+                MiniClipPreferences.setAutoMixClipboardEnabled(context, true)
+            }
+
+            // اطمینان از اینکه وضعیت کلیپ‌بورد آماده اولین کپی از صفحه است
+            if (context is BaseBrowserActivity) {
+                context.resetClipboardState()
+            }
+
             onApplyToMiniClip?.invoke(extraTitle, injectedText, currentMode, currentCommaIndex)
             showNotify("تنظیمات میکسر ذخیره و اعمال شد")
             d.dismiss()

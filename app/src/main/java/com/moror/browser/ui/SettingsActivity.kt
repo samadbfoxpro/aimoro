@@ -32,6 +32,18 @@ class SettingsActivity : AppCompatActivity() {
     private var soundPool: SoundPool? = null
     private val soundMap = mutableMapOf<String, Int>()
 
+    private val splashPickerLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.GetContent()) { uri: android.net.Uri? ->
+        if (uri != null) {
+            val success = com.moror.browser.data.SplashManager.saveCustomSplash(this, uri)
+            if (success) {
+                updateSplashUI()
+                showTopPillNotification("تصویر شروع برنامه با موفقیت تغییر کرد")
+            } else {
+                showTopPillNotification("خطا در ذخیره‌سازی تصویر انتخابی")
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         overridePendingTransition(0, 0)
@@ -55,6 +67,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         setupMiniClipSettings()
+        setupSplashSettings()
     }
 
     private fun setupSampleAudio() {
@@ -623,6 +636,45 @@ class SettingsActivity : AppCompatActivity() {
                 showTopPillNotification("موتور جستجو روی $selected تنظیم شد")
             }
             .show()
+    }
+
+    private fun setupSplashSettings() {
+        updateSplashUI()
+
+        binding.btnChangeSplashImage.setOnClickListener {
+            try {
+                splashPickerLauncher.launch("image/*")
+            } catch (e: Exception) {
+                showTopPillNotification("خطا در باز کردن انتخابگر تصویر")
+            }
+        }
+
+        binding.btnResetSplashImage.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("بازنشانی تصویر شروع")
+                .setMessage("آیا مایلید تصویر شروع برنامه به عکس پیش‌فرض بازگردد؟")
+                .setPositiveButton("بازنشانی") { _, _ ->
+                    com.moror.browser.data.SplashManager.resetToDefault(this)
+                    updateSplashUI()
+                    showTopPillNotification("تصویر شروع به حالت پیش‌فرض بازگشت")
+                }
+                .setNegativeButton("انصراف", null)
+                .show()
+        }
+    }
+
+    private fun updateSplashUI() {
+        val hasCustom = com.moror.browser.data.SplashManager.hasCustomSplash(this)
+        binding.ivSplashThumbnail.setImageDrawable(com.moror.browser.data.SplashManager.loadSplashDrawable(this))
+        if (hasCustom) {
+            binding.tvSplashStatusDesc.text = "تصویر شخصی‌سازی شده شما فعال است"
+            binding.tvSplashStatusDesc.setTextColor(getColor(R.color.accent_green))
+            binding.btnResetSplashImage.visibility = View.VISIBLE
+        } else {
+            binding.tvSplashStatusDesc.text = "تصویر پیش‌فرض برنامه فعال است"
+            binding.tvSplashStatusDesc.setTextColor(getColor(R.color.text_secondary))
+            binding.btnResetSplashImage.visibility = View.GONE
+        }
     }
 
     private var notificationDismissRunnable: Runnable? = null
